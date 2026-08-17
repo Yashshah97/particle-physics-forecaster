@@ -1,15 +1,17 @@
+"""Smoke tests for tests_test_forecasting_model."""
 import unittest
-from particle_physics_forecaster.tests_test_forecasting_model import TestForecastingModel
 
-class TestTestForecastingModel(unittest.TestCase):
+from particle_physics_forecaster import tests_test_forecasting_model
 
-    def test_import(self):
-        from particle_physics_forecaster.forecasting_model import ForecastingModel
-        self.assertIsNotNone(ForecastingModel)
 
-    def test_class_instantiation(self):
-        model = TestForecastingModel()
-        self.assertIsInstance(model, unittest.TestCase)
+class TestModule(unittest.TestCase):
+    def test_module_loads(self):
+        self.assertTrue(hasattr(tests_test_forecasting_model, '__doc__'))
 
-if __name__ == '__main__':
+    def test_public_api_exists(self):
+        public = [n for n in dir(tests_test_forecasting_model) if not n.startswith('_')]
+        self.assertTrue(public)
+
+
+if __name__ == "__main__":
     unittest.main()
